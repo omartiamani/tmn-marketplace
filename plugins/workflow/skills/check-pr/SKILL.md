@@ -1,6 +1,7 @@
 ---
 name: check-pr
 description: Safeguard for a pull request before it is marked ready for review — does its description tell the truth about the code, do the code and the description meet the associated tickets, is the code good — that raises only proven problems and proposes their fix, without applying anything without approval. Invoke before marking a pull request ready for review, on the /workflow:check-pr command, or when the user asks to check a pull request.
+argument-hint: "[<pull-request>] [--effort <level>]"
 ---
 
 # check-pr
@@ -44,6 +45,8 @@ The checks are done **in two fresh subagents**, launched in parallel — one for
 Each subagent receives only: the pull request identifier and the command to read its diff, the description, the full content of the associated tickets, the paths of the project rules to read, the instructions for its checks and the proof threshold below. Neither the conversation, nor your opinion of the code.
 
 For bug hunting, launch in parallel, **for each pull request**, a subagent whose only task is to invoke Claude Code's code review skill — `code-review`, with the pull request URL as argument, the path of the local repository and the access instructions from the `CLAUDE.md` — then send its findings back to you as text, without sorting them. Invoked from a subagent, this skill runs in a separate context and returns only its findings; invoked from your context, it runs there in full.
+
+**Their effort.** With `--effort <level>` — `low`, `medium`, `high`, `xhigh` or `max` — launch each of these subagents with that `effort`, and pass the level to `code-review` as its first argument, its own effort level. Without it, the subagents run at the session's effort and `code-review` at the level it picks on its own. A level outside this list: point it out and ask before launching anything.
 
 If you cannot launch a subagent, do the checks yourself and say so in the report: the reading is then not independent.
 

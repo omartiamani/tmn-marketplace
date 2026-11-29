@@ -2,6 +2,7 @@
 name: autopilot
 description: "Autonomous variant of workflow:implement — implements a task and all its child tasks in one go, without any question or approval: each batch handed to the implementer agent (plan, TDD, verification in the application, commits), then push, pull request updated, checked by workflow:check-pr and marked ready for review. Never trigger on your own: only on the /workflow:autopilot command or on an explicit request to work autonomously."
 disable-model-invocation: true
+argument-hint: "<task-ids> [--implementer-effort <level>] [--check-effort <level>]"
 ---
 
 # autopilot
@@ -12,6 +13,15 @@ The autonomous variant of `workflow:implement`. It goes in one go from the ticke
 
 Autonomy applies to approvals, not to rigor: it is the back-and-forth that goes away.
 
+## Arguments
+
+The identifiers of the tasks, then two options, both optional:
+
+- `--implementer-effort <level>` — the reasoning effort of every `workflow:implementer` agent, the batches as well as the fixes `check-pr` calls for: pass it as the `effort` of each one you launch;
+- `--check-effort <level>` — the reasoning effort of the review `workflow:check-pr` runs: pass it to `check-pr` as its `--effort`.
+
+The levels are `low`, `medium`, `high`, `xhigh` and `max`. Without an option, its agents run at the session's effort. A level outside this list stops the run before the first batch, with the valid levels.
+
 ## The run
 
 1. **The scope**: the complete tree under the given identifier, the order of its blocking dependencies, the repositories involved, the working branch — and its split into batches.
@@ -21,7 +31,7 @@ Autonomy applies to approvals, not to rigor: it is the back-and-forth that goes 
 
 ## The batches
 
-**First split the scope into batches.** A batch groups the tasks that are better done in one go than by handing off to each other: dependent on one another, they touch the same code, and are small enough to fit together in a single context. Separated, the second would have to rediscover what the first has just written. A task that shares nothing with the others forms a batch on its own, as does one that would fill a context by itself. Decide from the tickets — dependencies, technical hints, named modules — without reading the code yourself, and show the split before launching the first batch.
+**First split the scope into batches.** A batch groups the tasks that are better done in one go than by handing off to each other: dependent on one another, they touch the same code, and are small enough to fit together in a single context. Separated, the second would have to rediscover what the first has just written. A task that shares nothing with the others forms a batch on its own, as does one that would fill a context by itself. Decide from the tickets — dependencies, technical hints, named modules — without reading the code yourself, and show the split, with the efforts the options set, before launching the first batch.
 
 Batches follow one another, never in parallel, even when independent: they would share the branch, the working tree, the servers and the verification simulator.
 
