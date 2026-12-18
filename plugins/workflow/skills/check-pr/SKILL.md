@@ -36,6 +36,8 @@ Retrieve, for each pull request:
 
 Run the build, the lint and the full test suite of the repository, with the commands from the README as the `CLAUDE.md` says to run them. If the pull request has automated checks on the tool (CI), read their state too.
 
+When the pull request touches a critical area for which `WORKFLOW.md` declares a mutation testing tool, run it on the changed files of that area, and hand the surviving mutations to the subagent in charge of the code.
+
 A failure does not interrupt the check: carry on, and put it at the top of the report.
 
 ## 3. Hand the reading to a fresh eye
@@ -74,7 +76,10 @@ A ticket's technical hints are not requirements: departing from them is not a pr
 ### Check C — the code
 
 - **Project rules** — a rule written in the `CLAUDE.md`, the README or the repository rules, broken. Cite it, with its file.
-- **Tests** — an acceptance criterion that carries a business rule or an edge case, without a test that would fail if it regressed.
+- **Tests** — judged against [TESTS.md](../implement/TESTS.md), whose path the subagent receives, and against the ticket, not the code:
+  - **missing**: an acceptance criterion that carries a business rule, a right or an edge case, without a test that would fail if it regressed. Proof: the breakage that would go unnoticed;
+  - **misleading**: a test that freezes a behavior the ticket contradicts, or that a simulation more lenient than the real thing keeps green. Proof: the same;
+  - **superfluous**: a test tied to the implementation, on code that deserves none, or that repeats another. Proof: the refactor that breaks it without any behavior changing, the rule of TESTS.md, or the test that fails for the same reasons.
 - **Leftovers** — debug trace, secret, hard-coded value that the project forbids.
 - **Documentation** — a README, a spec, a glossary or a diagram that the change makes wrong, or a passage it adds by copying existing documentation instead of referring to it. Cite both passages.
 - **Bugs** — only if the code review could not run: a concrete scenario that produces a wrong result, a crash or a vulnerability.
@@ -95,7 +100,7 @@ The user chooses what gets applied.
 
 - **The description** is replaced with the command from the `CLAUDE.md`, by the approved text.
 - **A ticket that has become wrong** is updated the same way. Never its acceptance criteria to make the code pass: an untenable criterion is discussed, it is not rewritten.
-- **The code** is fixed following `workflow:implement`: a fixed bug starts with a red test that reproduces it. The commit follows the project's convention, and is made only after asking.
+- **The code** is fixed following `workflow:implement`: a fixed bug starts with a red test that reproduces it, one per bug. The commit follows the project's convention, and is made only after asking.
 - After a code fix, **rerun the affected checks**: a fix can make a sentence of the description wrong.
 
 Do not mark the pull request ready for review yourself, unless explicitly asked. Never merge: merging belongs to `workflow:merge`.

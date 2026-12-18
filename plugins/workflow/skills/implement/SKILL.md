@@ -18,11 +18,18 @@ Retrieve the work item by its identifier and read it **in full**, comments inclu
 - check its **blocking dependencies** — if a blocker is not finished, point it out and ask before continuing;
 - read the **spec** it comes from and the **glossary**, to use the right terms;
 - read the relevant **code**, and spot the existing tests that cover the area;
+- read [TESTS.md](./TESTS.md), which says what deserves a test and how to write it;
 - read the **`CLAUDE.md` of the repository** you are going to modify, and its README. The README says which commands exist, the `CLAUDE.md` says how to run them and what must absolutely not be done — mandatory package manager, forbidden command, value never to hard-code. On a project grouping several repositories, the one in the repository being modified is not loaded automatically: go and read it.
 
 ## 2. Present the plan
 
-Before writing anything, lay out: your understanding of the ticket, the acceptance criteria as you understood them, the files and modules you intend to touch, and the sequence of tests you are going to write — in which order.
+Before writing anything, lay out: your understanding of the ticket, the acceptance criteria as you understood them, the files and modules you intend to touch, and the **list of test cases**, in the order you are going to write them:
+
+- each case, in one line — situation, action, expected result — with the criterion or rule it comes from and the level it is tested at;
+- apart, the **added cases**, each with the regression it would catch;
+- the criteria that get no test, and how you will verify them.
+
+**This list is closed.** A case discovered along the way joins it only as an added case, and is reported.
 
 **Wait for the go-ahead.** It is the only mandatory stop in the cycle; better to correct a misunderstanding here than after three red cycles.
 
@@ -34,13 +41,13 @@ Skip the branch only if the repository's documentation says it works directly on
 
 ## 4. Red, green, refactor
 
-One behavior at a time, strictly:
+One case of the plan at a time, strictly:
 
 **Red.** Write a test that describes the expected behavior, and **run it to show that it fails**. A test that passes on the first try proves nothing — either it does not test what you think, or the behavior already exists. In both cases, stop and understand why before continuing.
 
 **Green.** Write the **minimal** code that makes the test pass. Not the generalization you anticipate, not the next case: just this one.
 
-**Refactor.** Once green, improve the structure — of the code as well as the tests — while keeping the suite green. Then move on to the next behavior.
+**Refactor.** Once green, improve the structure of the code while keeping the suite green, and prune the tests as [TESTS.md](./TESTS.md) says. Then move on to the next case.
 
 **Comments inside the code say only the non-obvious why**, briefly: a choice the code cannot show, such as `replace` rather than `push`, or a workaround and its reason. No narration of the flow, no restating of what the code and its names already say. They are written for the next reader, not the reviewer: the story of the change, such as what it replaced or its ticket, goes in the commit. A long comment usually means a name or the code should say it instead.
 
@@ -48,9 +55,7 @@ One behavior at a time, strictly:
 
 Never skip the red step, including for a bug fix: the test that reproduces the bug must fail first, otherwise nothing proves it catches it.
 
-Test **observable behavior**, not implementation details: a test that breaks on every refactor without any behavior changing is a test to rewrite.
-
-**Do not write a test just to have written a test.** A test is justified by the behavior it protects. A function that merely wraps a library call, an accessor, a one-line function without a branch: testing them protects against nothing and turns every refactor into a chore. Test what carries a business rule, an edge case, a decision. When in doubt, ask yourself what a test would catch that a review would not — if the answer is "nothing", do not write it.
+**The red step applies to what deserves a test**, as [TESTS.md](./TESTS.md) defines it. Wiring, configuration, layout: write them without a test, and observe them in the real application.
 
 The test and build commands are in the repository's README, and how to run them in its `CLAUDE.md` — both are read, never one without the other. **If the commands are not in the README, suggest adding them there** — a developer arriving on the project must find them there; it is not information reserved for tooling.
 
@@ -78,7 +83,8 @@ Before announcing anything, verify — and show the results:
 
 - the repository's **full test suite** is green, not only your tests;
 - the **lint and the build** pass;
-- **each acceptance criterion** is gone over one by one, with what proves it;
+- **each acceptance criterion** is gone over one by one, with what proves it — a test, or an observation;
+- the **tests** are those of the plan: say which cases were added, with their reason, and which tests were deleted;
 - the behavior is **observed in the real application**.
 
 This last point is not a formality: the tests prove that the code does what you wrote, not that the feature works. Verify according to what the task touches.
@@ -105,8 +111,8 @@ Pushing stays in the user's hands, unless explicitly asked. The pull request is 
 
 - **The project's `WORKFLOW.md`, `CLAUDE.md` and `README.md` are authoritative** on everything else: they override this skill's default behaviors, and a local rule is followed without debate. But when the contradiction is **strong** — a principle of the skill and a project rule that cannot both hold — stop, lay out both, and ask what should be updated: the project's documentation, or the skill itself when the rule is meant to apply everywhere.
 - **One task at a time.** If the ticket turns out to be too big for one session, say so and suggest splitting it rather than carrying it out halfway.
-- **No production code without a red test first.** No exceptions, bug fixes included — except infrastructure, which follows the loop in section 4b.
-- **A test must be worth its cost.** No test on trivial code or on a simple pass-through to a library.
+- **No behavior that deserves a test without a red test first**, bug fixes included. Infrastructure follows the loop in section 4b.
+- **No test outside the plan's list, unless it is reported.** A test must be worth its cost.
 - **Do not modify the acceptance criteria to make them pass.** If a criterion is untenable, that is a discussion, not a rewrite.
 - **Never give an optimistic report.** An ignored test, a skipped verification, an uncovered criterion: it gets said.
 - **Do not close the parent.** Only the work item handled changes status.

@@ -85,6 +85,20 @@ The language of the conversation has no bearing on this one.
 - **Glossary (CONTEXT.md)**: <path>
 - **ADRs**: <path> — and the criterion that justifies an ADR, if one has been set
 
+## Tests
+
+Tests protect behavior, not implementation: the cases come from the tickets' acceptance criteria.
+
+- **Critical areas**: <where an error costs the most — invoicing, rights…>
+- **Simulated boundaries**: <network, clock, sign-in provider…>, nothing else
+- **Tools**: property-based testing = <fast-check | Hypothesis | none>, mutation testing on the critical areas = <Stryker | mutmut | none>
+
+| Tier | Content | Run | Budget |
+| ---- | ------- | --- | ------ |
+| <fast> | <unit and screens> | <at each cycle> | <1 min> |
+| <pull request> | <fast + build> | <CI> | <10 min> |
+| <heavy> | <end to end> | <nightly> | ... |
+
 ## Repositories
 
 Section to delete on a mono-repo.

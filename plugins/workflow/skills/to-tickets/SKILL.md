@@ -46,7 +46,7 @@ Declare the **blocking dependencies**: for each item, what must be finished befo
 
 - **Context** — the why, the current state of what is touched, and the business rules and edge cases that apply to this specific ticket. Take them from the spec: the ticket must stand on its own.
 - **Goal** — what the ticket makes possible.
-- **Acceptance criteria** — what must be true at the end, phrased in a verifiable way. A criterion that cannot be tested is not a criterion.
+- **Acceptance criteria** — what must be true at the end, phrased in a verifiable way. A criterion that cannot be verified is not a criterion. A business rule, a right or an edge case is written as a concrete case: situation, action, expected result, with real values. **These cases become the tests**: `workflow:implement` writes those, and reports any other.
 - **Technical hints** — modules involved, approach considered, points of attention spotted during the discussion. Only what was discussed.
 - **Dependencies** — the blocking items.
 
@@ -62,7 +62,7 @@ One level at a time, from top to bottom: the Epics and Features first, then the 
 
 **A single ticket is a batch of one**: it is proposed and approved like the others. The fact that there is only one exempts it from nothing.
 
-For each batch, present a numbered list with the title, the parent, the blockers and what the item delivers. Ask explicitly: is the granularity right, are the dependencies correct, should anything be merged or split? Iterate until approved.
+For each batch, present a numbered list with the title, the parent, the blockers and what the item delivers — and, for an item that will be implemented, its acceptance criteria. Ask explicitly: is the granularity right, are the dependencies correct, should anything be merged or split, is a case missing or superfluous? Iterate until approved.
 
 **The specified item is part of the batch.** When the subject is itself an existing work item — captured on the fly, before its spec — its description is updated too, to its specified state, and proposed with the batch. Like any ticket, it is self-contained.
 

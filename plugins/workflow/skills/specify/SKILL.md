@@ -42,7 +42,7 @@ A good question:
 The session has not covered everything as long as these four axes are not clear. It is not a questionnaire to run through in order: it is the list against which you check that nothing remains.
 
 1. **Actors, goal, value** — who uses it, to do what, what problem is solved, how we will know it succeeded.
-2. **Business rules and edge cases** — the exact rules, the forbidden states, the error cases, what happens when things go wrong.
+2. **Business rules and edge cases** — the exact rules, the forbidden states, the error cases, what happens when things go wrong. For each rule, a concrete example with its expected result: it will become an acceptance criterion, then a test.
 3. **Data, contracts and integrations** — the data model touched, the API contracts, the external systems, what becomes of what exists.
 4. **Non-functional constraints** — access rights, security, performance, volume, availability, i18n, compliance.
 

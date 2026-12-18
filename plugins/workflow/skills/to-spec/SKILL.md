@@ -33,7 +33,7 @@ Cover the notions below **in this order**, and only those for which the discussi
 - **The goal and the value**: what it enables, and how we will know it succeeded.
 - **The actors**: who, with what rights, in what context.
 - **The workflows**: when a sequence of steps, a user journey or a lifecycle was described, play it back step by step — the steps, their transition conditions, the states, who triggers what, and what happens when a step fails or is abandoned. A Mermaid diagram is the right tool as soon as the sequence branches, provided it encodes only steps that were actually discussed.
-- **The business rules**: the exact rules, one by one, the forbidden states, the edge cases and the error cases with the expected behavior.
+- **The business rules**: the exact rules, one by one, with the examples given for them, the forbidden states, the edge cases and the error cases with the expected behavior.
 - **The data, contracts and integrations**: data model touched, API contracts, external systems, what becomes of existing data.
 - **The non-functional constraints**: rights, security, performance, volume, availability, i18n, compliance.
 - **What is out of scope**: what the feature will not do, and why.

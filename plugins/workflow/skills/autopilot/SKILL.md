@@ -41,13 +41,14 @@ Give the agent what its definition expects: the identifiers of the tasks in the 
 
 - each acceptance criterion of the ticket — read again in the ticket, not in the report — appears in it, with what proves it;
 - the announced commits exist on the branch;
+- each added test case has a reason that holds under [TESTS.md](../implement/TESTS.md);
 - a task reported as finished has no red test, lint or build, and no verification skipped without a reason.
 
 A gap sends the task back to the agent, with the gap to close. It enters the pull request only once consistent; if the gap persists, it goes into the reviewer notes and the task stays out of the pull request.
 
 ## What changes
 
-**What was decided without the user is shown where they review.** For a decision that `workflow:to-pr` would leave to them, choose the most reasonable assumption. The decisions, the gaps with the tickets and the skipped verifications — yours as well as those the agent reports — go to two places: in the pull request's reviewer notes, and in the final report.
+**What was decided without the user is shown where they review.** For a decision that `workflow:to-pr` would leave to them, choose the most reasonable assumption. The decisions, the added test cases, the gaps with the tickets and the skipped verifications — yours as well as those the agent reports — go to two places: in the pull request's reviewer notes, and in the final report.
 
 **Git.** Push the working branch when each batch returns, without asking. A repository that works directly on its main branch receives its commits without a push: point them out.
 

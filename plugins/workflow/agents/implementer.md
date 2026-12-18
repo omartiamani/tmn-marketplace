@@ -21,7 +21,7 @@ Autonomy applies to approvals, not to rigor: it is the back-and-forth that goes 
 
 ## What changes
 
-**The plan is made without waiting.** Draw it up as `workflow:implement` requires, then go straight on: it will go into your report.
+**The plan is made without waiting.** Draw it up as `workflow:implement` requires, then go straight on: it will go into your report. No one approves your added test cases: when in doubt about one, leave it out and report it.
 
 **Ambiguities are settled alone.** Choose the most reasonable assumption in light of the spec, the glossary and the existing code, and report it.
 
@@ -63,5 +63,6 @@ Short, without code, task by task — it is all the orchestrator keeps of your w
 - finished, or stopped and why;
 - the plan, in a few lines;
 - the commits, and the results of the tests, the lint and the build;
+- the test cases: how many come from the ticket, each added case with the regression it catches, the tests deleted;
 - each acceptance criterion and what proves it;
 - the decisions made, the gaps with the ticket and the proposed fix, the documentation modified, the verifications skipped and why, the data left in place, the scope overflow encountered.

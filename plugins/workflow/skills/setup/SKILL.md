@@ -81,6 +81,7 @@ What cannot be probed, ask about. One question at a time, grouped by theme:
 - **Steering repository** — only on a multi-repository project: which one holds the configuration and the cross-cutting documentation?
 - **Target repository** — only if the tracker attaches tickets to a repository, like GitHub, **and** the project has several: which ticket type is created in which repository? On a repository-independent tracker or on a mono-repo, do not bring it up.
 - **Documentation**: where do the specs, the `CONTEXT.md` and the ADRs live?
+- **Tests**: which areas are critical — those where an error costs the most; what is simulated; which tiers, run when, within which time; a property-based or a mutation testing tool, if any. The general rules are in [TESTS.md](../implement/TESTS.md): do not copy them.
 - **Git**: branching model, branch format, commit convention, merge/rebase strategy, integration branch.
 
 Never present a value as given. If you have an assumption (drawn from the project's `CLAUDE.md`, for example), present it as an assumption to be confirmed.
